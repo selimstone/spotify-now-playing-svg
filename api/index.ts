@@ -1,8 +1,10 @@
 
+import type { IncomingMessage, ServerResponse } from 'node:http';
 import PlayingNowCard from '../components/PlayingNowCard';
 import render from 'preact-render-to-string';
 
-const renderSvg = (
+function renderSvg(
+  response: ServerResponse,
   theme: 'light' | 'dark',
   track: {
     title?: string;
@@ -11,27 +13,34 @@ const renderSvg = (
     isPlaying?: boolean;
   },
   cacheSeconds = 1
-): Response => {
+) {
   const svg = render(
     PlayingNowCard({ width: 460, height: 120, theme, track })
   );
 
-  return new Response(svg, {
-    headers: {
-      'Content-Type': 'image/svg+xml',
-      'Cache-Control': `s-maxage=${cacheSeconds}, stale-while-revalidate`
-    }
-  });
-};
+  response.statusCode = 200;
+  response.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
+  response.setHeader(
+    'Cache-Control',
+    `s-maxage=${cacheSeconds}, stale-while-revalidate`
+  );
+  response.end(svg);
+}
 
-export default async function handler(request: Request): Promise<Response> {
-const url = new URL(request.url, 'http://localhost:3000');
+export default async function handler(
+  request: IncomingMessage,
+  response: ServerResponse
+): Promise<void> {
+  const url = new URL(request.url ?? '/', 'http://localhost:3000');
+
   const theme =
     url.searchParams.get('theme') === 'dark' ? 'dark' : 'light';
+
   const demo = url.searchParams.get('demo') === 'true';
 
   if (demo) {
-    return renderSvg(
+    renderSvg(
+      response,
       theme,
       {
         title: 'Bohemian Rhapsody',
@@ -40,6 +49,7 @@ const url = new URL(request.url, 'http://localhost:3000');
       },
       3600
     );
+    return;
   }
 
   try {
@@ -51,11 +61,12 @@ const url = new URL(request.url, 'http://localhost:3000');
 
     const playingNowData = await getNowPlaying();
     const track = parseTrack(playingNowData);
+
     const cover = track?.albumImgUrl
       ? await getImgBase64(track.albumImgUrl)
       : null;
 
-    return renderSvg(theme, {
+    renderSvg(response, theme, {
       title: track?.title,
       artist: track?.artist,
       cover: cover ?? undefined,
@@ -63,6 +74,7 @@ const url = new URL(request.url, 'http://localhost:3000');
     });
   } catch (error) {
     console.error('Error generating now-playing SVG:', error);
-    return renderSvg(theme, {}, 60);
+
+    renderSvg(response, theme, {}, 60);
   }
 }
