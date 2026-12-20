@@ -1,6 +1,18 @@
 
 import type { IncomingMessage, ServerResponse } from 'node:http';
-
+type CardStyle =
+  | 'glass'
+  | 'player'
+  | 'neon'
+  | 'compact'
+  | 'wave'
+  | 'minimal'
+  | 'aurora'
+  | 'artwork'
+  | 'cassette'
+  | 'monochrome'
+  | 'luxury'
+  | 'pixel';
 export default async function handler(
   request: IncomingMessage,
   response: ServerResponse
@@ -11,13 +23,15 @@ export default async function handler(
     url.searchParams.get('theme') === 'dark' ? 'dark' : 'light';
 
   const requestedStyle = url.searchParams.get('style');
-  const style =
-    requestedStyle === 'player' ||
-    requestedStyle === 'neon' ||
-    requestedStyle === 'compact' ||
-    requestedStyle === 'wave'
-      ? requestedStyle
-      : 'glass';
+  const validStyles = [
+  'player', 'neon', 'compact', 'wave',
+  'minimal', 'aurora', 'artwork', 'cassette',
+  'monochrome', 'luxury', 'pixel'
+];
+
+const style = validStyles.includes(requestedStyle ?? '')
+  ? requestedStyle as CardStyle
+  : 'glass';
 
   const size =
     url.searchParams.get('size') === 'compact' ? 'compact' : 'normal';

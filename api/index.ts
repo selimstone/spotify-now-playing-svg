@@ -4,7 +4,10 @@ import PlayingNowCard from '../components/PlayingNowCard';
 import render from 'preact-render-to-string';
 
 type Theme = 'light' | 'dark';
-type CardStyle = 'glass' | 'player' | 'neon' | 'compact' | 'wave';
+type CardStyle =
+  | 'glass' | 'player' | 'neon' | 'compact' | 'wave'
+  | 'minimal' | 'aurora' | 'artwork' | 'cassette'
+  | 'monochrome' | 'luxury' | 'pixel';
 type CardSize = 'normal' | 'compact';
 
 type TrackData = {
@@ -59,13 +62,15 @@ export default async function handler(
 
   const requestedStyle = url.searchParams.get('style');
 
-  const style: CardStyle =
-    requestedStyle === 'player' ||
-    requestedStyle === 'neon' ||
-    requestedStyle === 'compact' ||
-    requestedStyle === 'wave'
-      ? requestedStyle
-      : 'glass';
+  const validStyles = [
+  'player', 'neon', 'compact', 'wave',
+  'minimal', 'aurora', 'artwork', 'cassette',
+  'monochrome', 'luxury', 'pixel'
+];
+
+const style = validStyles.includes(requestedStyle ?? '')
+  ? requestedStyle as CardStyle
+  : 'glass';
 
   const size: CardSize =
     url.searchParams.get('size') === 'compact'
