@@ -50,20 +50,21 @@ const style = validStyles.includes(requestedStyle ?? '')
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Spotify Live Player</title>
   <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: ${theme === 'dark' ? '#111827' : '#f3f4f6'};
-    }
-
-    img {
-      display: block;
-      width: min(460px, 95vw);
-      height: auto;
-    }
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  background: transparent;
+  overflow: hidden;
+}
+img {
+  display: block;
+  width: min(460px, 95vw);
+  height: auto;
+  background: transparent;
+}
   </style>
 </head>
 <body>
