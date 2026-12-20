@@ -106,7 +106,13 @@ const style = validStyles.includes(requestedStyle ?? '')
 
     const playingNowData = await getNowPlaying();
     const track = parseTrack(playingNowData);
-
+    if (!track?.title || !track.isPlaying) {
+  renderSvg(response, theme, style, size, {
+    title: 'Not playing right now',
+    isPlaying: false
+  });
+  return;
+}
     const cover = track?.albumImgUrl
       ? await getImgBase64(track.albumImgUrl)
       : null;

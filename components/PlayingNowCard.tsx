@@ -41,8 +41,8 @@ const PlayingNowCard = ({
 }: PlayingNowCardProps) => {
   const dark = theme === 'dark';
   const small = size === 'compact' || style === 'compact';
-  const hasTrack = Boolean(track.title);
-  const playing = hasTrack && track.isPlaying !== false;
+const hasTrack = Boolean(track.title) && track.isPlaying !== false;
+const playing = hasTrack;
 
   const colors = {
     bg: dark ? '#080d0a' : '#f5f8f5',
@@ -697,7 +697,7 @@ const PlayingNowCard = ({
               <div className="info">
                 <div className="eyebrow">
                   <span className="dot" />
-                  {playing ? 'NOW PLAYING' : hasTrack ? 'PAUSED' : 'SPOTIFY STATUS'}
+                  {playing ? 'NOW PLAYING' : ''}
                 </div>
 
                 <div className="wave-track-info">
@@ -742,7 +742,7 @@ const PlayingNowCard = ({
               <div className="info">
                 <div className="eyebrow">
                   <span className="dot" />
-                  {playing ? 'NOW PLAYING' : hasTrack ? 'PAUSED' : 'SPOTIFY STATUS'}
+                  {playing ? 'NOW PLAYING' : ''}
                 </div>
 
                 {hasTrack ? (
