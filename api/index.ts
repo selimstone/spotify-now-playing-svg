@@ -56,13 +56,37 @@ function renderSvg(
   response.end(svg);
 }
 
+function renderJson(
+  response: ServerResponse,
+  data: {
+    isPlaying: boolean;
+    title: string | null;
+    artist: string | null;
+  }
+) {
+  response.statusCode = 200;
+  response.setHeader('Content-Type', 'application/json; charset=utf-8');
+  response.setHeader('Access-Control-Allow-Origin', '*');
+  response.setHeader('Cache-Control', 'no-store');
+  response.end(JSON.stringify(data));
+}
+
 
 export default async function handler(
   request: IncomingMessage,
   response: ServerResponse
 ): Promise<void> {
   const url = new URL(request.url ?? '/', 'http://localhost:3000');
+if (request.method === 'OPTIONS') {
+  response.statusCode = 204;
+  response.setHeader('Access-Control-Allow-Origin', '*');
+  response.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
+  response.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  response.end();
+  return;
+}
 
+const jsonMode = url.searchParams.get('format') === 'json';
   const theme: Theme =
     url.searchParams.get('theme') === 'dark' ? 'dark' : 'light';
 
@@ -84,7 +108,14 @@ const style = validStyles.includes(requestedStyle ?? '')
       : 'normal';
 
   const demo = url.searchParams.get('demo') === 'true';
-
+if (demo && jsonMode) {
+  renderJson(response, {
+    isPlaying: true,
+    title: 'Blinding Lights',
+    artist: 'The Weeknd'
+  });
+  return;
+}
   if (demo) {
     renderSvg(
       response,
@@ -112,6 +143,14 @@ const style = validStyles.includes(requestedStyle ?? '')
 
     const playingNowData = await getNowPlaying();
     const track = parseTrack(playingNowData);
+    if (jsonMode) {
+  renderJson(response, {
+    isPlaying: Boolean(track?.title && track.isPlaying),
+    title: track?.title ?? null,
+    artist: track?.artist ?? null
+  });
+  return;
+}
     if (!track?.title || !track.isPlaying) {
   renderSvg(response, theme, style, size, {
     title: 'Not playing right now',
@@ -119,7 +158,7 @@ const style = validStyles.includes(requestedStyle ?? '')
   });
   return;
 }
-    const cover =
+        const cover =
       style !== 'text' && track?.albumImgUrl
         ? await getImgBase64(track.albumImgUrl)
         : null;
@@ -132,8 +171,18 @@ const style = validStyles.includes(requestedStyle ?? '')
       progressMs: track?.progressMs,
       durationMs: track?.durationMs
     });
+
   } catch (error) {
     console.error('Error generating now-playing SVG:', error);
+
+    if (jsonMode) {
+      renderJson(response, {
+        isPlaying: false,
+        title: null,
+        artist: null
+      });
+      return;
+    }
 
     renderSvg(response, theme, style, size, {}, 60);
   }
