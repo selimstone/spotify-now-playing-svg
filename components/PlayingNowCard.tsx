@@ -460,6 +460,8 @@ const playing = hasTrack;
   flex-shrink: 0;
   background: #1ed760;
   box-shadow: none;
+  position: relative;
+  top: 1.5px;
 }
 
 .text .text-track {
