@@ -4,15 +4,19 @@ A customizable Spotify Now Playing card generator built with TypeScript, Preact 
 
 Display your currently playing Spotify track directly in your GitHub README, portfolio or any webpage that supports SVG images.
 
-\<p align="center">
-&#x20; \<a href="[https://spotify-now-playing-svg-phi.vercel.app/api/live?style=player&theme=dark](https://spotify-now-playing-svg-phi.vercel.app/api/live?style=player\&theme=dark)">
-&#x20;   \<img src="[https://spotify-now-playing-svg-phi.vercel.app/api?style=player&theme=dark](https://spotify-now-playing-svg-phi.vercel.app/api?style=player\&theme=dark)" width="460" alt="Spotify Now Playing">
-&#x20; \</a>
-\</p>
+<p align="center">
+  <a href="https://spotify-now-playing-svg-phi.vercel.app/api/live?style=player&theme=dark">
+    <img
+      src="https://spotify-now-playing-svg-phi.vercel.app/api?style=player&theme=dark"
+      width="460"
+      alt="Spotify Now Playing"
+    >
+  </a>
+</p>
 
-\<p align="center">
-&#x20; \<b>4 Card Designs · 2 Themes · Live Updates\</b>
-\</p>
+<p align="center">
+  <b>4 Card Designs · 2 Themes · Live Updates</b>
+</p>
 
 ---
 
@@ -32,39 +36,39 @@ Display your currently playing Spotify track directly in your GitHub README, por
 
 ### 1. Glass Premium
 
-\<img src="[https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=glass&theme=dark](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true\&style=glass\&theme=dark)" width="460" alt="Glass Premium Dark">
+<img src="https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=glass&theme=dark" width="460" alt="Glass Premium Dark">
 
 ### 2. Spotify Player
 
-\<img src="[https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=player&theme=dark](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true\&style=player\&theme=dark)" width="460" alt="Spotify Player Dark">
+<img src="https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=player&theme=dark" width="460" alt="Spotify Player Dark">
 
 ### 3. Neon Glass
 
-\<img src="[https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=neon&theme=dark](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true\&style=neon\&theme=dark)" width="460" alt="Neon Glass Dark">
+<img src="https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=neon&theme=dark" width="460" alt="Neon Glass Dark">
 
 ### 4. Compact
 
-\<img src="[https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=compact&theme=dark](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true\&style=compact\&theme=dark)" width="320" alt="Compact Dark">
+<img src="https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=compact&theme=dark" width="320" alt="Compact Dark">
 
 ## 🌗 Themes
 
 Every design supports both Light and Dark themes.
 
-| Design  | Light                                                                                               | Dark                                                                                               |
-| ------- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Glass   | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true\&style=glass\&theme=light)   | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true\&style=glass\&theme=dark)   |
-| Player  | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true\&style=player\&theme=light)  | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true\&style=player\&theme=dark)  |
-| Neon    | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true\&style=neon\&theme=light)    | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true\&style=neon\&theme=dark)    |
-| Compact | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true\&style=compact\&theme=light) | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true\&style=compact\&theme=dark) |
+| Design | Light | Dark |
+|---|---|---|
+| Glass | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=glass&theme=light) | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=glass&theme=dark) |
+| Player | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=player&theme=light) | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=player&theme=dark) |
+| Neon | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=neon&theme=light) | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=neon&theme=dark) |
+| Compact | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=compact&theme=light) | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=compact&theme=dark) |
 
 ## 🚀 Live Demo
 
 Open the live player:
 
-- [Glass Premium](https://spotify-now-playing-svg-phi.vercel.app/api/live?style=glass\&theme=dark)
-- [Spotify Player](https://spotify-now-playing-svg-phi.vercel.app/api/live?style=player\&theme=dark)
-- [Neon Glass](https://spotify-now-playing-svg-phi.vercel.app/api/live?style=neon\&theme=dark)
-- [Compact](https://spotify-now-playing-svg-phi.vercel.app/api/live?style=compact\&theme=dark)
+- [Glass Premium](https://spotify-now-playing-svg-phi.vercel.app/api/live?style=glass&theme=dark)
+- [Spotify Player](https://spotify-now-playing-svg-phi.vercel.app/api/live?style=player&theme=dark)
+- [Neon Glass](https://spotify-now-playing-svg-phi.vercel.app/api/live?style=neon&theme=dark)
+- [Compact](https://spotify-now-playing-svg-phi.vercel.app/api/live?style=compact&theme=dark)
 
 The live page refreshes the SVG every 10 seconds to retrieve the latest Spotify playback information.
 
@@ -88,12 +92,12 @@ https://YOUR-VERCEL-APP.vercel.app/api/live?style=player&theme=dark
 
 ## ⚙️ Query Parameters
 
-| Parameter | Values                               | Default  | Description         |
-| --------- | ------------------------------------ | -------- | ------------------- |
-| `style`   | `glass`, `player`, `neon`, `compact` | `glass`  | Card design         |
-| `theme`   | `light`, `dark`                      | `light`  | Color theme         |
-| `size`    | `normal`, `compact`                  | `normal` | Card dimensions     |
-| `demo`    | `true`                               | `false`  | Display sample data |
+| Parameter | Values | Default | Description |
+|---|---|---|---|
+| `style` | `glass`, `player`, `neon`, `compact` | `glass` | Card design |
+| `theme` | `light`, `dark` | `light` | Color theme |
+| `size` | `normal`, `compact` | `normal` | Card dimensions |
+| `demo` | `true` | `false` | Display sample data |
 
 You can combine parameters:
 
@@ -226,4 +230,4 @@ The original project copyright notice is retained in the LICENSE file.
 
 ---
 
-\<p align="center">   Made with ❤️ and Spotify \</p>
+<p align="center">Made with ❤️ and Spotify</p>
