@@ -7,7 +7,7 @@ type Theme = 'light' | 'dark';
 type CardStyle =
   | 'glass' | 'player' | 'neon' | 'compact' | 'wave'
   | 'minimal' | 'aurora' | 'artwork' | 'cassette'
-  | 'monochrome' | 'luxury' | 'pixel';
+  | 'monochrome' | 'luxury' | 'pixel' | 'text';
 type CardSize = 'normal' | 'compact';
 
 type TrackData = {
@@ -19,6 +19,7 @@ type TrackData = {
   durationMs?: number;
 };
 
+
 function renderSvg(
   response: ServerResponse,
   theme: Theme,
@@ -29,7 +30,11 @@ function renderSvg(
 ) {
   const compact = size === 'compact' || style === 'compact';
   const width = compact ? 320 : 460;
-  const height = style === 'wave' ? 90 : compact ? 82 : 120;
+
+  const height =
+    style === 'text' && !compact ? 64 :
+    style === 'wave' ? 90 :
+    compact ? 82 : 120;
 
   const svg = render(
     PlayingNowCard({
@@ -51,6 +56,7 @@ function renderSvg(
   response.end(svg);
 }
 
+
 export default async function handler(
   request: IncomingMessage,
   response: ServerResponse
@@ -62,10 +68,10 @@ export default async function handler(
 
   const requestedStyle = url.searchParams.get('style');
 
-  const validStyles = [
+const validStyles = [
   'player', 'neon', 'compact', 'wave',
   'minimal', 'aurora', 'artwork', 'cassette',
-  'monochrome', 'luxury', 'pixel'
+  'monochrome', 'luxury', 'pixel', 'text'
 ];
 
 const style = validStyles.includes(requestedStyle ?? '')
@@ -113,9 +119,10 @@ const style = validStyles.includes(requestedStyle ?? '')
   });
   return;
 }
-    const cover = track?.albumImgUrl
-      ? await getImgBase64(track.albumImgUrl)
-      : null;
+    const cover =
+      style !== 'text' && track?.albumImgUrl
+        ? await getImgBase64(track.albumImgUrl)
+        : null;
 
     renderSvg(response, theme, style, size, {
       title: track?.title,

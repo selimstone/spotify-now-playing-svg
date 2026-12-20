@@ -13,7 +13,8 @@ type CardStyle =
   | 'cassette'
   | 'monochrome'
   | 'luxury'
-  | 'pixel';
+  | 'pixel'
+  | 'text';
 
 type PlayingNowCardProps = {
   width: number;
@@ -437,7 +438,63 @@ const playing = hasTrack;
             border-radius: 0;
             background: ${dark ? '#67e89b' : '#276d48'};
           }
+                .text {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
 
+.text-content {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: 9px;
+}
+
+.text .dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: #1ed760;
+  box-shadow: none;
+}
+
+.text .text-track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.text .text-artist,
+.text .text-title,
+.text .text-separator {
+  color: #1ed760;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.text .text-artist,
+.text .text-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.text .text-artist,
+.text .text-title {
+  min-width: 0;
+}
+
+.text .not-playing {
+  color: #1ed760;
+  font-size: 13px;
+  font-weight: 750;
+}
           /* SHARED COMPONENTS */
 
           .old-content {
@@ -693,7 +750,29 @@ const playing = hasTrack;
           className={`card ${style} ${!playing ? 'paused' : ''}`}
           {...{ xmlns: 'http://www.w3.org/1999/xhtml' }}
         >
-          {style === 'wave' ? (
+          {style === 'text' ? (
+  <div className="text-content">
+    <span className="dot" />
+
+    {hasTrack ? (
+      <div className="text-track">
+        <span className="text-artist">
+          {track.artist || 'Unknown artist'}
+        </span>
+
+        <span className="text-separator">—</span>
+
+        <span className="text-title">
+          {track.title}
+        </span>
+      </div>
+    ) : (
+      <span className="not-playing">
+        Not playing now
+      </span>
+    )}
+  </div>
+) : style === 'wave' ? (
             <div className="wave-content">
               {logo}
 
