@@ -496,15 +496,15 @@ const playing = hasTrack;
             letter-spacing: ${small ? 1 : 1.4}px;
             white-space: nowrap;
           }
-
-          .dot {
-            width: 7px;
-            height: 7px;
-            flex-shrink: 0;
-            border-radius: 50%;
-            background: ${playing ? '#1ed760' : '#89918b'};
-            box-shadow: ${playing ? '0 0 10px rgba(30,215,96,.8)' : 'none'};
-          }
+                
+.dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #1ED760;
+  box-shadow: 0 0 10px rgba(30,215,96,.8);
+}
 
           .track-info {
             display: flex;
@@ -534,7 +534,12 @@ const playing = hasTrack;
             font-size: ${small ? 10 : 14}px;
             line-height: 1.3;
           }
-
+                .not-playing {
+  color: #1ED760;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -.2px;
+}
           .right {
             flex-shrink: 0;
             align-self: stretch;
@@ -701,9 +706,9 @@ const playing = hasTrack;
                 </div>
 
                 <div className="wave-track-info">
-                  <span className="title">
-                    {track.title || 'Not playing right now'}
-                  </span>
+<span className={`title ${!hasTrack ? 'not-playing' : ''}`}>
+  {track.title || 'Not playing right now'}
+</span>
                   {hasTrack && (
                     <span className="artist">
                       · {track.artist || 'Unknown artist'}
@@ -753,7 +758,7 @@ const playing = hasTrack;
                     </span>
                   </div>
                 ) : (
-                  <span className="artist">Not playing right now</span>
+                  <span className="not-playing">Not playing right now</span>
                 )}
 
                 {style === 'player' && hasTrack && duration > 0 && (
