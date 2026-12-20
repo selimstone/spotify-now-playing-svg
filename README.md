@@ -1,7 +1,7 @@
 # Spotify Now Playing SVG
 
 <p align="center">
-  <strong>Beautiful Spotify Now Playing cards for your GitHub profile.</strong>
+  <strong>Beautiful Spotify Now Playing cards for your GitHub profile and website.</strong>
   <br />
   Display your currently playing music with 12 customizable SVG designs.
 </p>
@@ -35,6 +35,7 @@
 - Album artwork and artist details
 - Automatic live updates every 10 seconds
 - SVG cards for GitHub profiles
+- Live player integration for websites
 - Customizable styles and sizes
 - Demo mode
 - Personal Vercel deployment
@@ -126,26 +127,84 @@ All previews use demo data. No Spotify account connection is required to view th
 
 ## Usage
 
+There are two ways to integrate Spotify Now Playing into your projects.
+
+### 1. GitHub Profile README (SVG)
+
+GitHub README files do not support iframe embedding. Use the SVG endpoint instead.
+
 Add this snippet to your GitHub profile README:
 
 ```html
 <p align="center">
   <a href="https://spotify-now-playing-svg-phi.vercel.app/api/live?style=player&theme=dark">
-    <img src="https://spotify-now-playing-svg-phi.vercel.app/api?style=player&theme=dark" alt="Spotify Now Playing" />
+    <img
+      src="https://spotify-now-playing-svg-phi.vercel.app/api?style=player&theme=dark"
+      alt="Spotify Now Playing"
+    />
   </a>
 </p>
 ```
 
+### 2. Websites and Portfolios (Live Player)
+
+For websites and portfolios, use the `/api/live` endpoint inside an iframe.
+
+**Important:** The `/api/live` endpoint returns an HTML player page, not a raw SVG image. Do not use it directly as an image source. Embed it using an iframe.
+
+#### HTML
+
+```html
+<iframe
+  src="https://spotify-now-playing-svg-phi.vercel.app/api/live?style=player&theme=dark"
+  title="Spotify Now Playing"
+  width="460"
+  height="120"
+  style="border: none; display: block;"
+></iframe>
+```
+
+#### React / Next.js
+
+```tsx
+<div className="spotify-widget">
+  <iframe
+    src="https://spotify-now-playing-svg-phi.vercel.app/api/live?style=player&theme=dark"
+    title="Spotify Now Playing"
+    width="460"
+    height="120"
+    style={{
+      border: "none",
+      display: "block",
+    }}
+  />
+</div>
+```
+
+The live player automatically refreshes the displayed track every 10 seconds.
+
+---
+
+## API Endpoints
+
+| Endpoint | Purpose |
+|---|---|
+| `/api` | Returns an SVG card |
+| `/api/live` | Returns an HTML live player for iframe embedding |
+| `/api?demo=true` | Returns an SVG preview with demo data |
+
 ### URL Parameters
 
-| Parameter | Options | Default |
-|---|---|---|
-| `style` | 12 available styles | `glass` |
-| `theme` | `light`, `dark` | `dark` |
-| `size` | `normal`, `compact` | `normal` |
-| `demo` | `true` | Disabled |
+| Parameter | Options |
+|---|---|
+| `style` | `glass`, `player`, `neon`, `compact`, `wave`, `minimal`, `aurora`, `artwork`, `cassette`, `monochrome`, `luxury`, `pixel` |
+| `theme` | `light`, `dark` |
+| `size` | `normal`, `compact` |
+| `demo` | `true` |
 
 ### Examples
+
+**SVG cards:**
 
 ```text
 /api?style=aurora&theme=dark
@@ -154,10 +213,11 @@ Add this snippet to your GitHub profile README:
 /api?style=player&theme=dark&demo=true
 ```
 
-Live player:
+**Live player:**
 
 ```text
 /api/live?style=player&theme=dark
+/api/live?style=glass&theme=light
 ```
 
 ---
@@ -222,7 +282,7 @@ http://localhost:3000/api?style=player&theme=dark
 4. Add the three Spotify environment variables.
 5. Deploy your project.
 
-After deployment, use your own Vercel URL in your GitHub profile README.
+After deployment, replace the example URL with your own Vercel deployment URL when integrating the player.
 
 ---
 
