@@ -5,7 +5,11 @@ type PlayingNowCardProps = {
   width: number;
   height: number;
   theme?: 'light' | 'dark';
+  style?: 'glass' | 'player' | 'neon' | 'compact';
+  size?: 'normal' | 'compact';
   track: {
+    progressMs?: number;
+    durationMs?: number;
     title?: string;
     artist?: string;
     cover?: string;
@@ -13,32 +17,47 @@ type PlayingNowCardProps = {
   };
 };
 
-const themes = {
-  dark: {
-    bg: '#101116',
-    text: '#ffffff',
-    sub: '#a5a7b2',
-    border: 'rgba(255,255,255,0.13)',
-    glow: 'rgba(105,125,255,0.18)',
-    panel: 'rgba(255,255,255,0.055)'
-  },
-  light: {
-    bg: '#f3f4f8',
-    text: '#171923',
-    sub: '#747887',
-    border: 'rgba(30,35,55,0.12)',
-    glow: 'rgba(130,110,255,0.13)',
-    panel: 'rgba(255,255,255,0.72)'
-  }
-};
-
 const PlayingNowCard = ({
   width,
   height,
   theme = 'dark',
+  style = 'glass',
+  size = 'normal',
   track
 }: PlayingNowCardProps) => {
-  const c = themes[theme];
+  const dark = theme === 'dark';
+  const small = size === 'compact' || style === 'compact';
+  const hasTrack = Boolean(track.title);
+  const playing = hasTrack && track.isPlaying !== false;
+
+const colors = {
+  bg: dark ? '#080d0a' : '#f5f8f5',
+  text: dark ? '#ffffff' : '#172019',
+  muted: dark ? '#a4aaa6' : '#626d65',
+  border: dark
+    ? 'rgba(255,255,255,.14)'
+    : 'rgba(20,40,25,.14)',
+  panel: dark ? '#101713' : '#ffffff'
+};
+
+  const coverSize =
+  style === 'compact' ? 46 :
+  small ? 54 :
+  style === 'player' ? 72 : 88;
+  const duration = track.durationMs ?? 0;
+const progress = Math.min(track.progressMs ?? 0, duration);
+const progressPercent = duration > 0
+  ? (progress / duration) * 100
+  : 0;
+
+const remainingSeconds = duration > progress
+  ? (duration - progress) / 1000
+  : 1;
+
+const formatTime = (ms: number) => {
+  const seconds = Math.floor(ms / 1000);
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+};
 
   return (
     <svg
@@ -50,242 +69,379 @@ const PlayingNowCard = ({
     >
       <foreignObject width={width} height={height}>
         <style>{`
-          * {
-            box-sizing: border-box;
-          }
+          * { box-sizing: border-box; }
 
           .card {
             position: relative;
             width: 100%;
             height: ${height}px;
-            overflow: hidden;
             display: flex;
             align-items: center;
-            padding: 18px;
-            gap: 17px;
-            border-radius: 20px;
-            color: ${c.text};
-            background:
-              radial-gradient(ellipse at 90% 5%, ${c.glow}, transparent 45%),
-              linear-gradient(135deg, ${c.bg}, ${theme === 'dark' ? '#191b27' : '#ffffff'});
-            border: 1px solid ${c.border};
-            box-shadow: 0 12px 35px rgba(0,0,0,0.16);
+            gap: ${style === 'compact' ? 9 : small ? 11 : 17}px;
+            padding: ${style === 'compact' ? '8px 10px' : small ? '9px 12px' : '14px 17px'};
+            overflow: hidden;
+            border-radius: ${style === 'compact' ? 13 : small ? 15 : 21}px;
+            color: ${colors.text};
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
           }
 
-          .card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 20px;
-            background: linear-gradient(
-              115deg,
-              rgba(255,255,255,0.10),
-              transparent 35%,
-              transparent 70%,
-              rgba(155,135,255,0.10)
-            );
-            pointer-events: none;
+          .glass {
+            background:
+              radial-gradient(ellipse at 0% 0%, rgba(30,215,96,.28), transparent 38%),
+              radial-gradient(ellipse at 100% 100%, rgba(30,215,96,.12), transparent 42%),
+              ${colors.bg};
+            border: 1px solid ${dark ? 'rgba(80,255,150,.35)' : 'rgba(20,160,70,.3)'};
+            box-shadow: inset 0 0 24px rgba(30,215,96,.05);
+          }
+
+          .player {
+            background: ${colors.bg};
+            border: 1px solid ${colors.border};
+          }
+
+          .neon {
+            background:
+              radial-gradient(ellipse at 0% 100%, rgba(30,215,96,.32), transparent 42%),
+              radial-gradient(ellipse at 100% 0%, rgba(30,215,96,.17), transparent 45%),
+              ${colors.bg};
+            border: 1px solid ${dark ? 'rgba(30,215,96,.75)' : 'rgba(20,160,70,.55)'};
+            box-shadow: inset 0 0 25px rgba(30,215,96,.09);
+          }
+
+          .compact {
+            background:
+              radial-gradient(ellipse at 0% 50%, rgba(30,215,96,.22), transparent 48%),
+              ${colors.bg};
+            border: 1px solid ${dark ? 'rgba(30,215,96,.5)' : 'rgba(20,160,70,.4)'};
+          }
+
+          .cover-wrap {
+            width: ${coverSize}px;
+            height: ${coverSize}px;
+            flex-shrink: 0;
+            overflow: hidden;
+            border-radius: ${style === 'player' ? '50%' : small ? '9px' : '13px'};
+            background: #17231b;
+            ${style === 'player' ? `border: 3px solid #1ed760;` : ''}
+            box-shadow: 0 5px 18px rgba(0,0,0,.28);
           }
 
           .cover {
-            position: relative;
-            z-index: 1;
-            width: 78px;
-            height: 78px;
-            flex-shrink: 0;
-            border-radius: 13px;
+            width: 100%;
+            height: 100%;
+            display: block;
             object-fit: cover;
-            box-shadow: 0 7px 20px rgba(0,0,0,0.28);
           }
 
           .placeholder {
-            position: relative;
-            z-index: 1;
-            width: 78px;
-            height: 78px;
-            flex-shrink: 0;
-            border-radius: 13px;
-            background: linear-gradient(135deg, #282b3c, #11131b);
+            width: 100%;
+            height: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
+            color: #1ed760;
+            font-size: ${small ? 25 : 38}px;
           }
 
           .info {
-            position: relative;
-            z-index: 1;
-            min-width: 0;
             flex: 1;
+            min-width: 0;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 7px;
+            gap: ${small ? 5 : 9}px;
           }
 
           .eyebrow {
-            font-size: 9px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            color: #a58cff;
-            text-transform: uppercase;
-          }
-
-          .title {
-            font-size: 17px;
-            font-weight: 700;
-            line-height: 1.25;
-            color: ${c.text};
-          }
-
-          .artist {
-            font-size: 12px;
-            font-weight: 500;
-            color: ${c.sub};
-          }
-
-          .truncate {
-            overflow: hidden;
-            white-space: nowrap;
-            text-overflow: ellipsis;
-          }
-
-          .right {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            justify-content: space-between;
-            align-self: stretch;
-            padding: 2px 1px;
-            flex-shrink: 0;
-          }
-
-          .spotify {
-            width: 29px;
-            height: 29px;
-          }
-
-          .status {
             display: flex;
             align-items: center;
             gap: 7px;
-            color: ${c.sub};
-            font-size: 9px;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
+            color: #1ed760;
+            font-size: ${small ? 8 : 10}px;
+            font-weight: 800;
+            letter-spacing: ${small ? 1 : 1.4}px;
+            white-space: nowrap;
           }
 
           .dot {
             width: 7px;
             height: 7px;
+            flex-shrink: 0;
             border-radius: 50%;
-            background: #1ed760;
-            box-shadow: 0 0 10px rgba(30,215,96,0.8);
+            background: ${playing ? '#1ed760' : '#89918b'};
+            box-shadow: ${playing ? '0 0 10px rgba(30,215,96,.8)' : 'none'};
           }
 
-          .paused .dot {
-            background: #999ba5;
-            box-shadow: none;
+          .track-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
           }
+
+          .title {
+            display: block;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            color: ${colors.text};
+            font-size: ${small ? 12 : 18}px;
+            font-weight: 750;
+            letter-spacing: -.4px;
+            line-height: 1.2;
+          }
+
+          .artist {
+            display: block;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            color: ${colors.muted};
+            font-size: ${small ? 10 : 14}px;
+            line-height: 1.3;
+          }
+
+          .right {
+            flex-shrink: 0;
+            align-self: stretch;
+            min-width: ${small ? 35 : 54}px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1px 0;
+          }
+
+          .spotify-logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  min-width: 39px;
+  min-height: 39px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #1ed760;
+}
+
+.spotify-logo span {
+  position: absolute;
+  display: block;
+  width: 65%;
+  height: 9px;
+  border-top: 4px solid #071009;
+  border-radius: 50%;
+  transform: rotate(9deg);
+}
+
+.spotify-logo span:nth-child(1) {
+  top: 11px;
+}
+
+.spotify-logo span:nth-child(2) {
+  top: 17px;
+  width: 57%;
+}
+
+.spotify-logo span:nth-child(3) {
+  top: 23px;
+  width: 48%;
+}
+
+.compact .spotify-logo {
+  width: 25px;
+  height: 25px;
+  min-width: 25px;
+  min-height: 25px;
+}
+
+.compact .spotify-logo span {
+  border-top-width: 2px;
+  height: 5px;
+}
+
+.compact .spotify-logo span:nth-child(1) { top: 7px; }
+.compact .spotify-logo span:nth-child(2) { top: 11px; }
+.compact .spotify-logo span:nth-child(3) { top: 15px; }
 
           .equalizer {
+            height: ${small ? 19 : 30}px;
             display: flex;
             align-items: center;
-            gap: 3px;
-            height: 17px;
+            justify-content: center;
+            gap: ${small ? 3 : 5}px;
           }
 
           .bar {
-            width: 3px;
-            border-radius: 4px;
+            width: ${small ? 3 : 5}px;
+            border-radius: 5px;
             background: #1ed760;
-            animation: pulse 0.8s ease-in-out infinite alternate;
+            animation: equalize .75s ease-in-out infinite alternate;
           }
 
-          .bar:nth-child(1) { height: 6px; animation-delay: 0s; }
-          .bar:nth-child(2) { height: 13px; animation-delay: .2s; }
-          .bar:nth-child(3) { height: 9px; animation-delay: .4s; }
-          .bar:nth-child(4) { height: 16px; animation-delay: .1s; }
-          .bar:nth-child(5) { height: 7px; animation-delay: .3s; }
+          .bar:nth-child(1) { height: 35%; animation-delay: .1s; }
+          .bar:nth-child(2) { height: 70%; animation-delay: .3s; }
+          .bar:nth-child(3) { height: 48%; animation-delay: .5s; }
+          .bar:nth-child(4) { height: 95%; animation-delay: .2s; }
+          .bar:nth-child(5) { height: 60%; animation-delay: .4s; }
 
           .paused .bar {
-            animation-play-state: paused;
             height: 4px;
+            animation: none;
           }
 
-          @keyframes pulse {
-            from { transform: scaleY(.45); opacity: .65; }
+          .divider {
+            width: 1px;
+            align-self: stretch;
+            flex-shrink: 0;
+            background: ${colors.border};
+          }
+
+          .player .cover-wrap {
+            margin-left: 2px;
+          }
+
+          .player .info {
+            padding-right: 5px;
+          }
+
+@keyframes progress-run {
+  from { width: var(--progress); }
+  to { width: 100%; }
+}
+
+          .neon .divider {
+            background: rgba(30,215,96,.55);
+          }
+
+          .compact .right {
+            min-width: 35px;
+          }
+
+          .compact .spotify {
+            width: 25px;
+            height: 25px;
+          }
+
+          @keyframes equalize {
+            from { transform: scaleY(.35); opacity: .6; }
             to { transform: scaleY(1); opacity: 1; }
           }
+            .player .progress-area {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
 
-          .empty {
-            color: ${c.sub};
-            font-size: 13px;
-            font-weight: 500;
-          }
+.progress-track {
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(128,128,128,.25);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: #1ed760;
+  animation: progress-run var(--remaining) linear forwards;
+}
+
+.paused .progress-fill {
+  animation-play-state: paused;
+}
+
+.progress-times {
+  display: flex;
+  justify-content: space-between;
+  color: #888;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+@keyframes progress-run {
+  from { width: var(--progress); }
+  to { width: 100%; }
+}
         `}</style>
 
         <div
-          className="card"
+          className={`card ${style} ${!playing ? 'paused' : ''}`}
           {...{ xmlns: 'http://www.w3.org/1999/xhtml' }}
         >
-          {track.cover ? (
-            <img
-              className="cover"
-              src={`data:image/jpeg;base64,${track.cover}`}
-            />
-          ) : (
-            <div className="placeholder">
-              <svg width="34" height="34" viewBox="0 0 168 168">
-                <path
-                  fill="#1ed760"
-                  d="M83.996.277C37.747.277.253 37.77.253 84.019c0 46.251 37.494 83.741 83.743 83.741 46.254 0 83.744-37.49 83.744-83.741 0-46.246-37.49-83.738-83.745-83.738zm38.404 120.78a5.217 5.217 0 01-7.18 1.73c-19.662-12.01-44.414-14.73-73.564-8.07a5.222 5.222 0 01-6.249-3.93 5.213 5.213 0 013.926-6.25c31.9-7.291 59.263-4.15 81.337 9.34a5.217 5.217 0 011.73 7.18zm10.25-22.805c-1.89 3.075-5.91 4.045-8.98 2.155-22.51-13.839-56.823-17.846-83.448-9.764a6.538 6.538 0 01-3.794-12.493c30.413-9.228 68.222-4.758 94.072 11.127a6.538 6.538 0 012.15 8.976zm.88-23.744c-26.99-16.031-71.52-17.505-97.289-9.684a7.835 7.835 0 01-4.547-14.99c29.581-8.98 78.756-7.245 109.83 11.202a7.823 7.823 0 01-7.994 13.472z"
-                />
-              </svg>
-            </div>
-          )}
-
-          <div className="info">
-            <span className="eyebrow">NOW PLAYING</span>
-
-            {track.title ? (
-<div>
-  <span className="title truncate">{track.title}</span>
-  <span className="artist truncate">{track.artist}</span>
-</div>
+          <div className="cover-wrap">
+            {track.cover ? (
+              <img
+                className="cover"
+                src={`data:image/jpeg;base64,${track.cover}`}
+                alt="Album cover"
+              />
             ) : (
-              <span className="empty">Not playing right now</span>
+              <div className="placeholder">♫</div>
             )}
           </div>
 
-          <div className={`right ${track.isPlaying === false ? 'paused' : ''}`}>
-            <svg className="spotify" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="11" fill="#1ed760" />
-              <path
-                d="M5.2 9.1c4.8-1.4 10.4-.9 14.1 1.3M6.1 12.1c4-1.1 8.5-.6 11.7 1.2M7 15c3.1-.8 6.5-.4 9 .9"
-                stroke="#101116"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                fill="none"
-              />
-            </svg>
+          {(style === 'neon' || style === 'player') && (
+            <div className="divider" />
+          )}
 
-            <div className="status">
-              {track.title && (
-                <div className="equalizer">
-                  <span className="bar" />
-                  <span className="bar" />
-                  <span className="bar" />
-                  <span className="bar" />
-                  <span className="bar" />
-                </div>
-              )}
-              <span className="dot" />
-              {track.isPlaying === false ? 'Paused' : 'Live'}
-            </div>
+<div className="info">
+  <div className="eyebrow">
+    <span className="dot" />
+    {playing ? 'NOW PLAYING' : hasTrack ? 'PAUSED' : 'SPOTIFY STATUS'}
+  </div>
+
+  {hasTrack ? (
+    <div className="track-info">
+      <span className="title">{track.title}</span>
+      <span className="artist">
+        {track.artist || 'Unknown artist'}
+      </span>
+    </div>
+  ) : (
+    <span className="artist">Not playing right now</span>
+  )}
+
+  {style === 'player' && hasTrack && duration > 0 && (
+    <div className="progress-area">
+      <div
+        className="progress-track"
+        style={`--progress: ${progressPercent}%; --remaining: ${remainingSeconds}s;`}
+      >
+        <div
+          className="progress-fill"
+          style={`width: ${progressPercent}%;`}
+        />
+      </div>
+
+      <div className="progress-times">
+        <span>{formatTime(progress)}</span>
+        <span>{formatTime(duration)}</span>
+      </div>
+    </div>
+  )}
+</div>
+
+          <div className="right">
+<div className="spotify-logo">
+  <span />
+  <span />
+  <span />
+</div>
+
+            {playing && (
+              <div className="equalizer">
+                <span className="bar" />
+                <span className="bar" />
+                <span className="bar" />
+                <span className="bar" />
+                <span className="bar" />
+              </div>
+            )}
           </div>
         </div>
       </foreignObject>

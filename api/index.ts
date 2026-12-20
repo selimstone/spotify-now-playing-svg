@@ -3,19 +3,40 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import PlayingNowCard from '../components/PlayingNowCard';
 import render from 'preact-render-to-string';
 
+type Theme = 'light' | 'dark';
+type CardStyle = 'glass' | 'player' | 'neon' | 'compact';
+type CardSize = 'normal' | 'compact';
+
+type TrackData = {
+  title?: string;
+  artist?: string;
+  cover?: string;
+  isPlaying?: boolean;
+  progressMs?: number;
+  durationMs?: number;
+};
+
 function renderSvg(
   response: ServerResponse,
-  theme: 'light' | 'dark',
-  track: {
-    title?: string;
-    artist?: string;
-    cover?: string;
-    isPlaying?: boolean;
-  },
+  theme: Theme,
+  style: CardStyle,
+  size: CardSize,
+  track: TrackData,
   cacheSeconds = 1
 ) {
+  const compact = size === 'compact' || style === 'compact';
+  const width = compact ? 320 : 460;
+  const height = compact ? 82 : 120;
+
   const svg = render(
-    PlayingNowCard({ width: 460, height: 120, theme, track })
+    PlayingNowCard({
+      width,
+      height,
+      theme,
+      style,
+      size,
+      track
+    })
   );
 
   response.statusCode = 200;
@@ -33,8 +54,22 @@ export default async function handler(
 ): Promise<void> {
   const url = new URL(request.url ?? '/', 'http://localhost:3000');
 
-  const theme =
+  const theme: Theme =
     url.searchParams.get('theme') === 'dark' ? 'dark' : 'light';
+
+  const requestedStyle = url.searchParams.get('style');
+
+  const style: CardStyle =
+    requestedStyle === 'player' ||
+    requestedStyle === 'neon' ||
+    requestedStyle === 'compact'
+      ? requestedStyle
+      : 'glass';
+
+  const size: CardSize =
+    url.searchParams.get('size') === 'compact'
+      ? 'compact'
+      : 'normal';
 
   const demo = url.searchParams.get('demo') === 'true';
 
@@ -42,10 +77,14 @@ export default async function handler(
     renderSvg(
       response,
       theme,
+      style,
+      size,
       {
-        title: 'Bohemian Rhapsody',
-        artist: 'Queen',
-        isPlaying: true
+        title: 'Blinding Lights',
+        artist: 'The Weeknd',
+        isPlaying: true,
+        progressMs: 83000,
+        durationMs: 213000
       },
       3600
     );
@@ -66,15 +105,17 @@ export default async function handler(
       ? await getImgBase64(track.albumImgUrl)
       : null;
 
-    renderSvg(response, theme, {
+    renderSvg(response, theme, style, size, {
       title: track?.title,
       artist: track?.artist,
       cover: cover ?? undefined,
-      isPlaying: track?.isPlaying
+      isPlaying: track?.isPlaying,
+      progressMs: track?.progressMs,
+      durationMs: track?.durationMs
     });
   } catch (error) {
     console.error('Error generating now-playing SVG:', error);
 
-    renderSvg(response, theme, {}, 60);
+    renderSvg(response, theme, style, size, {}, 60);
   }
 }

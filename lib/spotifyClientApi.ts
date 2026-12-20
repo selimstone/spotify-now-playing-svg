@@ -1,6 +1,6 @@
+
 import spotifyConfig from './spotifyConfig';
 
-// Spotify API types (minimal, only what we need)
 interface SpotifyAuthToken {
   access_token: string;
 }
@@ -15,17 +15,20 @@ interface SpotifyTrack {
   name: string;
   artists: { name: string }[];
   album: { images: SpotifyImage[] };
+  duration_ms: number;
 }
 
 interface SpotifyEpisode {
   name: string;
   show: { name: string; publisher: string };
   images: SpotifyImage[];
+  duration_ms: number;
 }
 
 interface SpotifyCurrentlyPlaying {
   is_playing: boolean;
   currently_playing_type: 'track' | 'episode' | 'ad' | 'unknown';
+  progress_ms: number | null;
   item: SpotifyTrack | SpotifyEpisode | null;
 }
 
@@ -34,9 +37,13 @@ export interface SpotifyTrackInfo {
   title: string;
   artist: string;
   albumImgUrl?: string;
+  progressMs: number;
+  durationMs: number;
 }
 
-const basic = btoa(`${spotifyConfig.CLIENT_ID}:${spotifyConfig.CLIENT_SECRET}`);
+const basic = btoa(
+  `${spotifyConfig.CLIENT_ID}:${spotifyConfig.CLIENT_SECRET}`
+);
 
 const getAccessToken = async (): Promise<string> => {
   const payload = new URLSearchParams({
@@ -101,26 +108,33 @@ export const parseTrack = (
   const {
     item,
     is_playing: isPlaying,
-    currently_playing_type: type
+    currently_playing_type: type,
+    progress_ms: progressMs
   } = playingNowData;
 
   if (type === 'track') {
     const track = item as SpotifyTrack;
+
     return {
       isPlaying,
       title: track.name,
       artist: track.artists.map(a => a.name).join(', '),
-      albumImgUrl: track.album.images[0]?.url
+      albumImgUrl: track.album.images[0]?.url,
+      progressMs: progressMs ?? 0,
+      durationMs: track.duration_ms
     };
   }
 
   if (type === 'episode') {
     const episode = item as SpotifyEpisode;
+
     return {
       isPlaying,
       title: episode.name,
       artist: `${episode.show.publisher} (${episode.show.name})`,
-      albumImgUrl: episode.images[0]?.url
+      albumImgUrl: episode.images[0]?.url,
+      progressMs: progressMs ?? 0,
+      durationMs: episode.duration_ms
     };
   }
 
@@ -130,9 +144,11 @@ export const parseTrack = (
 const arrayBufferToBase64 = (buffer: ArrayBuffer): string => {
   const bytes = new Uint8Array(buffer);
   let binary = '';
+
   for (let i = 0; i < bytes.length; i++) {
     binary += String.fromCharCode(bytes[i]);
   }
+
   return btoa(binary);
 };
 
@@ -140,6 +156,7 @@ export const getImgBase64 = async (url: string): Promise<string | null> => {
   try {
     const res = await fetch(url);
     if (!res.ok) return null;
+
     const buff = await res.arrayBuffer();
     return arrayBufferToBase64(buff);
   } catch {
