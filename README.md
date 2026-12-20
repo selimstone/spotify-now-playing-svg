@@ -3,7 +3,7 @@
 <p align="center">
   <strong>Beautiful Spotify Now Playing cards for your GitHub profile and website.</strong>
   <br />
-  Display your currently playing music with 12 customizable SVG designs.
+  Display your currently playing music with 13 customizable styles.
 </p>
 
 <p align="center">
@@ -29,13 +29,15 @@
 
 ## Features
 
-- 12 unique card designs
+- 13 unique styles
 - Light and dark themes
 - Currently playing track information
 - Album artwork and artist details
-- Automatic live updates every 10 seconds
+- Automatic live updates every 10 seconds in the live player
 - SVG cards for GitHub profiles
 - Live player integration for websites
+- JSON API for external integrations
+- Copyable and selectable HTML text integration
 - Customizable styles and sizes
 - Demo mode
 - Personal Vercel deployment
@@ -44,7 +46,7 @@
 
 ## Design Gallery
 
-Explore all 12 designs using live SVG previews.
+Explore all 13 designs using live SVG previews.
 
 All previews use demo data. No Spotify account connection is required to view them.
 
@@ -121,13 +123,20 @@ All previews use demo data. No Spotify account connection is required to view th
       <code>style=pixel</code>
     </td>
   </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <strong>13. Text — Minimal Spotify Green</strong><br />
+      <img src="https://spotify-now-playing-svg-phi.vercel.app/api?style=text&demo=true" width="100%" alt="Text Style Spotify Now Playing" /><br />
+      <code>style=text</code>
+    </td>
+  </tr>
 </table>
 
 ---
 
 ## Usage
 
-There are two ways to integrate Spotify Now Playing into your projects.
+There are three ways to integrate Spotify Now Playing into your projects.
 
 ### 1. GitHub Profile README (SVG)
 
@@ -183,6 +192,95 @@ For websites and portfolios, use the `/api/live` endpoint inside an iframe.
 
 The live player automatically refreshes the displayed track every 10 seconds.
 
+### 3. Websites and Portfolios (JSON + HTML Text)
+
+The JSON endpoint allows you to retrieve Spotify playback information and display it as real HTML text.
+
+Unlike SVG images, HTML text can be selected and copied.
+
+#### JSON Endpoint
+
+```text
+https://spotify-now-playing-svg-phi.vercel.app/api?format=json
+```
+
+Example response:
+
+```json
+{
+  "isPlaying": true,
+  "title": "Song Title",
+  "artist": "Artist Name"
+}
+```
+
+When nothing is playing:
+
+```json
+{
+  "isPlaying": false,
+  "title": null,
+  "artist": null
+}
+```
+
+#### React / Next.js Example
+
+```tsx
+"use client";
+
+import { useEffect, useState } from "react";
+
+type Track = {
+  isPlaying: boolean;
+  title: string | null;
+  artist: string | null;
+};
+
+export default function NowPlayingText() {
+  const [track, setTrack] = useState<Track | null>(null);
+
+  useEffect(() => {
+    const fetchTrack = async () => {
+      try {
+        const response = await fetch(
+          "https://spotify-now-playing-svg-phi.vercel.app/api?format=json",
+          { cache: "no-store" }
+        );
+
+        if (!response.ok) throw new Error("Spotify API error");
+
+        const data: Track = await response.json();
+        setTrack(data);
+      } catch {
+        setTrack(null);
+      }
+    };
+
+    fetchTrack();
+
+    const interval = setInterval(fetchTrack, 30000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  if (!track?.isPlaying || !track.title || !track.artist) {
+    return <span>Not playing now</span>;
+  }
+
+  return (
+    <div className="spotify-now-playing-text">
+      <span className="spotify-now-playing-dot" />
+      <span>{track.artist}</span>
+      <span>—</span>
+      <span>{track.title}</span>
+    </div>
+  );
+}
+```
+
+The example above displays the artist and track title as selectable HTML text and refreshes the information every 30 seconds.
+
 ---
 
 ## API Endpoints
@@ -192,15 +290,19 @@ The live player automatically refreshes the displayed track every 10 seconds.
 | `/api` | Returns an SVG card |
 | `/api/live` | Returns an HTML live player for iframe embedding |
 | `/api?demo=true` | Returns an SVG preview with demo data |
+| `/api?style=text` | Returns the minimal text-only SVG style |
+| `/api?format=json` | Returns current playback information as JSON |
+| `/api?format=json&demo=true` | Returns sample playback information as JSON |
 
 ### URL Parameters
 
 | Parameter | Options |
 |---|---|
-| `style` | `glass`, `player`, `neon`, `compact`, `wave`, `minimal`, `aurora`, `artwork`, `cassette`, `monochrome`, `luxury`, `pixel` |
+| `style` | `glass`, `player`, `neon`, `compact`, `wave`, `minimal`, `aurora`, `artwork`, `cassette`, `monochrome`, `luxury`, `pixel`, `text` |
 | `theme` | `light`, `dark` |
 | `size` | `normal`, `compact` |
 | `demo` | `true` |
+| `format` | `json` |
 
 ### Examples
 
@@ -211,6 +313,8 @@ The live player automatically refreshes the displayed track every 10 seconds.
 /api?style=player&theme=light
 /api?style=compact&theme=dark
 /api?style=player&theme=dark&demo=true
+/api?style=text
+/api?style=text&demo=true
 ```
 
 **Live player:**
@@ -218,6 +322,13 @@ The live player automatically refreshes the displayed track every 10 seconds.
 ```text
 /api/live?style=player&theme=dark
 /api/live?style=glass&theme=light
+```
+
+**JSON:**
+
+```text
+/api?format=json
+/api?format=json&demo=true
 ```
 
 ---
