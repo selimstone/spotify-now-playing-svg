@@ -4,7 +4,7 @@ import PlayingNowCard from '../components/PlayingNowCard';
 import render from 'preact-render-to-string';
 
 type Theme = 'light' | 'dark';
-type CardStyle = 'glass' | 'player' | 'neon' | 'compact';
+type CardStyle = 'glass' | 'player' | 'neon' | 'compact' | 'wave';
 type CardSize = 'normal' | 'compact';
 
 type TrackData = {
@@ -26,7 +26,7 @@ function renderSvg(
 ) {
   const compact = size === 'compact' || style === 'compact';
   const width = compact ? 320 : 460;
-  const height = compact ? 82 : 120;
+  const height = style === 'wave' ? 90 : compact ? 82 : 120;
 
   const svg = render(
     PlayingNowCard({
@@ -62,7 +62,8 @@ export default async function handler(
   const style: CardStyle =
     requestedStyle === 'player' ||
     requestedStyle === 'neon' ||
-    requestedStyle === 'compact'
+    requestedStyle === 'compact' ||
+    requestedStyle === 'wave'
       ? requestedStyle
       : 'glass';
 

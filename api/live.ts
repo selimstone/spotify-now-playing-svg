@@ -14,7 +14,8 @@ export default async function handler(
   const style =
     requestedStyle === 'player' ||
     requestedStyle === 'neon' ||
-    requestedStyle === 'compact'
+    requestedStyle === 'compact' ||
+    requestedStyle === 'wave'
       ? requestedStyle
       : 'glass';
 

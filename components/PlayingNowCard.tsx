@@ -5,7 +5,7 @@ type PlayingNowCardProps = {
   width: number;
   height: number;
   theme?: 'light' | 'dark';
-  style?: 'glass' | 'player' | 'neon' | 'compact';
+  style?: 'glass' | 'player' | 'neon' | 'compact' | 'wave';
   size?: 'normal' | 'compact';
   track: {
     progressMs?: number;
@@ -114,6 +114,114 @@ const formatTime = (ms: number) => {
               ${colors.bg};
             border: 1px solid ${dark ? 'rgba(30,215,96,.5)' : 'rgba(20,160,70,.4)'};
           }
+          .wave {
+  background: ${colors.bg};
+  border: 1px solid ${colors.border};
+  border-radius: 16px;
+  padding: 14px 18px;
+  gap: 13px;
+}
+
+.wave .spotify-logo {
+  width: 38px;
+  height: 38px;
+}
+
+.wave .divider {
+  width: 1px;
+  height: 48px;
+  background: ${colors.border};
+}
+
+.wave .info {
+  gap: 7px;
+}
+
+.wave .eyebrow {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.wave .wave-track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wave .wave-track-info {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.wave .title,
+.wave .artist {
+  font-size: 12px;
+}
+
+.wave .artist {
+  font-size: 11px;
+}
+
+.wave .right {
+  min-width: 76px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.wave .equalizer {
+  height: 23px;
+  gap: 3px;
+}
+
+.wave .bar {
+  width: 3px;
+}
+
+.wave .wave-time {
+  color: ${colors.muted};
+  font-size: 9px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+          
+.wave .wave-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  gap: 13px;
+}
+
+.wave .old-content {
+  display: contents;
+}
+
+.wave .spotify-logo {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.wave .divider {
+  display: block;
+  flex-shrink: 0;
+}
+
+.wave .info {
+  flex: 1;
+  min-width: 0;
+}
+
+.wave .right {
+  display: flex;
+  flex-shrink: 0;
+}
+
 
           .cover-wrap {
             width: ${coverSize}px;
@@ -373,76 +481,129 @@ const formatTime = (ms: number) => {
           className={`card ${style} ${!playing ? 'paused' : ''}`}
           {...{ xmlns: 'http://www.w3.org/1999/xhtml' }}
         >
-          <div className="cover-wrap">
-            {track.cover ? (
-              <img
-                className="cover"
-                src={`data:image/jpeg;base64,${track.cover}`}
-                alt="Album cover"
-              />
-            ) : (
-              <div className="placeholder">♫</div>
-            )}
-          </div>
 
-          {(style === 'neon' || style === 'player') && (
-            <div className="divider" />
+{style === 'wave' ? (
+  <div className="wave-content">
+    <div className="spotify-logo">
+      <span />
+      <span />
+      <span />
+    </div>
+
+    <div className="divider" />
+
+    <div className="info">
+      <div className="eyebrow">
+        <span className="dot" />
+        {playing ? 'NOW PLAYING' : hasTrack ? 'PAUSED' : 'SPOTIFY STATUS'}
+      </div>
+
+      <div className="wave-track">
+        <div className="wave-track-info">
+          <span className="title">
+            {track.title || 'Not playing right now'}
+          </span>
+
+          {hasTrack && (
+            <span className="artist">
+              · {track.artist || 'Unknown artist'}
+            </span>
           )}
+        </div>
+      </div>
+    </div>
 
-<div className="info">
-  <div className="eyebrow">
-    <span className="dot" />
-    {playing ? 'NOW PLAYING' : hasTrack ? 'PAUSED' : 'SPOTIFY STATUS'}
+    <div className="right">
+      <div className="equalizer">
+        <span className="bar" />
+        <span className="bar" />
+        <span className="bar" />
+        <span className="bar" />
+        <span className="bar" />
+      </div>
+
+      {hasTrack && duration > 0 && (
+        <span className="wave-time">
+          {formatTime(progress)} / {formatTime(duration)}
+        </span>
+      )}
+    </div>
   </div>
-
-  {hasTrack ? (
-    <div className="track-info">
-      <span className="title">{track.title}</span>
-      <span className="artist">
-        {track.artist || 'Unknown artist'}
-      </span>
-    </div>
-  ) : (
-    <span className="artist">Not playing right now</span>
-  )}
-
-  {style === 'player' && hasTrack && duration > 0 && (
-    <div className="progress-area">
-      <div
-        className="progress-track"
-        style={`--progress: ${progressPercent}%; --remaining: ${remainingSeconds}s;`}
-      >
-        <div
-          className="progress-fill"
-          style={`width: ${progressPercent}%;`}
+) : (
+  <div className="old-content">
+    <div className="cover-wrap">
+      {track.cover ? (
+        <img
+          className="cover"
+          src={`data:image/jpeg;base64,${track.cover}`}
+          alt="Album cover"
         />
-      </div>
-
-      <div className="progress-times">
-        <span>{formatTime(progress)}</span>
-        <span>{formatTime(duration)}</span>
-      </div>
+      ) : (
+        <div className="placeholder">♫</div>
+      )}
     </div>
-  )}
-</div>
 
-          <div className="right">
-<div className="spotify-logo">
-  <span />
-  <span />
-  <span />
-</div>
+    {(style === 'neon' || style === 'player') && (
+      <div className="divider" />
+    )}
 
-            {playing && (
-              <div className="equalizer">
-                <span className="bar" />
-                <span className="bar" />
-                <span className="bar" />
-                <span className="bar" />
-                <span className="bar" />
-              </div>
-            )}
+    <div className="info">
+      <div className="eyebrow">
+        <span className="dot" />
+        {playing ? 'NOW PLAYING' : hasTrack ? 'PAUSED' : 'SPOTIFY STATUS'}
+      </div>
+
+      {hasTrack ? (
+        <div className="track-info">
+          <span className="title">{track.title}</span>
+          <span className="artist">
+            {track.artist || 'Unknown artist'}
+          </span>
+        </div>
+      ) : (
+        <span className="artist">Not playing right now</span>
+      )}
+
+      {style === 'player' && hasTrack && duration > 0 && (
+        <div className="progress-area">
+          <div
+            className="progress-track"
+            style={`--progress: ${progressPercent}%; --remaining: ${remainingSeconds}s;`}
+          >
+            <div
+              className="progress-fill"
+              style={`width: ${progressPercent}%;`}
+            />
           </div>
+
+          <div className="progress-times">
+            <span>{formatTime(progress)}</span>
+            <span>{formatTime(duration)}</span>
+          </div>
+        </div>
+      )}
+    </div>
+
+    <div className="right">
+      <div className="spotify-logo">
+        <span />
+        <span />
+        <span />
+      </div>
+
+      {playing && (
+        <div className="equalizer">
+          <span className="bar" />
+          <span className="bar" />
+          <span className="bar" />
+          <span className="bar" />
+          <span className="bar" />
+        </div>
+      )}
+    </div>
+  </div>
+)}
+
         </div>
       </foreignObject>
     </svg>
