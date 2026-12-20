@@ -1,161 +1,147 @@
-# Spotify Now Playing SVG 🎵
-
-A customizable Spotify Now Playing card generator built with TypeScript, Preact and Vercel.
-
-Display your currently playing Spotify track directly in your GitHub README, portfolio or any webpage that supports SVG images.
+# Spotify Now Playing SVG
 
 <p align="center">
-  <a href="https://spotify-now-playing-svg-phi.vercel.app/api/live?style=player&theme=dark">
-    <img
-      src="https://spotify-now-playing-svg-phi.vercel.app/api?style=player&theme=dark"
-      width="460"
-      alt="Spotify Now Playing"
-    >
-  </a>
+  <strong>Display your Spotify listening activity with beautiful, customizable SVG cards.</strong>
 </p>
 
 <p align="center">
-  <b>4 Card Designs · 2 Themes · Live Updates</b>
+  <a href="https://github.com/selimstone/spotify-now-playing-svg">
+    <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  </a>
+  <a href="https://github.com/selimstone/spotify-now-playing-svg">
+    <img src="https://img.shields.io/badge/Preact-673AB8?style=for-the-badge&logo=preact&logoColor=white" alt="Preact">
+  </a>
+  <a href="https://vercel.com">
+    <img src="https://img.shields.io/badge/Deploy-Vercel-black?style=for-the-badge&logo=vercel" alt="Vercel">
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License">
+  </a>
 </p>
 
 ---
 
-## ✨ Features
+## Preview
 
-- 🎨 Four independent card designs.
-- 🌗 Light and Dark themes.
-- 📐 Normal and Compact sizes.
-- 🎵 Real-time Spotify currently playing information.
-- 🟢 Animated Spotify progress bar.
-- 🔄 Automatic refresh every 10 seconds on the live page.
-- 🖼️ Album artwork support.
-- 📱 Responsive live player page.
-- ⚡ Serverless deployment with Vercel.
+<p align="center">
+  <a href="https://spotify-now-playing-svg-phi.vercel.app/api/live?style=player&theme=dark">
+    <img src="https://spotify-now-playing-svg-phi.vercel.app/api?style=player&theme=dark" alt="Spotify Now Playing Card">
+  </a>
+</p>
 
-## 🎨 Card Designs
+<p align="center">
+  <a href="https://spotify-now-playing-svg-phi.vercel.app/api/live?style=player&theme=dark">Open Live Player</a>
+</p>
 
-### 1. Glass Premium
+## Features
 
-<img src="https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=glass&theme=dark" width="460" alt="Glass Premium Dark">
+- 12 unique card designs
+- Light and dark themes
+- Currently playing track information
+- Album artwork and artist details
+- Automatic live updates every 10 seconds
+- SVG support for GitHub README
+- Customizable card styles and sizes
+- Demo mode
+- Personal Vercel deployment
 
-### 2. Spotify Player
+## 🎨 Design Gallery
 
-<img src="https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=player&theme=dark" width="460" alt="Spotify Player Dark">
+Explore all 12 available styles with live SVG previews.
 
-### 3. Neon Glass
+All previews use demo data, so you can explore the designs without connecting your Spotify account.
 
-<img src="https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=neon&theme=dark" width="460" alt="Neon Glass Dark">
+\<table>   \<tr>     \<td align="center" width="50%">       \<strong>1. Glass Premium\</strong>\<br>       \<img src="[https://spotify-now-playing-svg-phi.vercel.app/api?style=glass&theme=dark&demo=true](https://spotify-now-playing-svg-phi.vercel.app/api?style=glass\&theme=dark\&demo=true)" width="100%" alt="Glass Premium">       \<code>style=glass\</code>     \</td>     \<td align="center" width="50%">       \<strong>2. Spotify Player\</strong>\<br>       \<img src="[https://spotify-now-playing-svg-phi.vercel.app/api?style=player&theme=dark&demo=true](https://spotify-now-playing-svg-phi.vercel.app/api?style=player\&theme=dark\&demo=true)" width="100%" alt="Spotify Player">       \<code>style=player\</code>     \</td>   \</tr>   \<tr>     \<td align="center">       \<strong>3. Neon Glass\</strong>\<br>       \<img src="[https://spotify-now-playing-svg-phi.vercel.app/api?style=neon&theme=dark&demo=true](https://spotify-now-playing-svg-phi.vercel.app/api?style=neon\&theme=dark\&demo=true)" width="100%" alt="Neon Glass">       \<code>style=neon\</code>     \</td>     \<td align="center">       \<strong>4. Compact\</strong>\<br>       \<img src="[https://spotify-now-playing-svg-phi.vercel.app/api?style=compact&theme=dark&demo=true](https://spotify-now-playing-svg-phi.vercel.app/api?style=compact\&theme=dark\&demo=true)" width="100%" alt="Compact">       \<code>style=compact\</code>     \</td>   \</tr>   \<tr>     \<td align="center">       \<strong>5. Music Wave\</strong>\<br>       \<img src="[https://spotify-now-playing-svg-phi.vercel.app/api?style=wave&theme=dark&demo=true](https://spotify-now-playing-svg-phi.vercel.app/api?style=wave\&theme=dark\&demo=true)" width="100%" alt="Music Wave">       \<code>style=wave\</code>     \</td>     \<td align="center">       \<strong>6. Minimal\</strong>\<br>       \<img src="[https://spotify-now-playing-svg-phi.vercel.app/api?style=minimal&theme=dark&demo=true](https://spotify-now-playing-svg-phi.vercel.app/api?style=minimal\&theme=dark\&demo=true)" width="100%" alt="Minimal">       \<code>style=minimal\</code>     \</td>   \</tr>   \<tr>     \<td align="center">       \<strong>7. Aurora\</strong>\<br>       \<img src="[https://spotify-now-playing-svg-phi.vercel.app/api?style=aurora&theme=dark&demo=true](https://spotify-now-playing-svg-phi.vercel.app/api?style=aurora\&theme=dark\&demo=true)" width="100%" alt="Aurora">       \<code>style=aurora\</code>     \</td>     \<td align="center">       \<strong>8. Artwork\</strong>\<br>       \<img src="[https://spotify-now-playing-svg-phi.vercel.app/api?style=artwork&theme=dark&demo=true](https://spotify-now-playing-svg-phi.vercel.app/api?style=artwork\&theme=dark\&demo=true)" width="100%" alt="Artwork">       \<code>style=artwork\</code>     \</td>   \</tr>   \<tr>     \<td align="center">       \<strong>9. Cassette\</strong>\<br>       \<img src="[https://spotify-now-playing-svg-phi.vercel.app/api?style=cassette&theme=dark&demo=true](https://spotify-now-playing-svg-phi.vercel.app/api?style=cassette\&theme=dark\&demo=true)" width="100%" alt="Cassette">       \<code>style=cassette\</code>     \</td>     \<td align="center">       \<strong>10. Monochrome\</strong>\<br>       \<img src="[https://spotify-now-playing-svg-phi.vercel.app/api?style=monochrome&theme=dark&demo=true](https://spotify-now-playing-svg-phi.vercel.app/api?style=monochrome\&theme=dark\&demo=true)" width="100%" alt="Monochrome">       \<code>style=monochrome\</code>     \</td>   \</tr>   \<tr>     \<td align="center">       \<strong>11. Luxury\</strong>\<br>       \<img src="[https://spotify-now-playing-svg-phi.vercel.app/api?style=luxury&theme=dark&demo=true](https://spotify-now-playing-svg-phi.vercel.app/api?style=luxury\&theme=dark\&demo=true)" width="100%" alt="Luxury">       \<code>style=luxury\</code>     \</td>     \<td align="center">       \<strong>12. Pixel\</strong>\<br>       \<img src="[https://spotify-now-playing-svg-phi.vercel.app/api?style=pixel&theme=dark&demo=true](https://spotify-now-playing-svg-phi.vercel.app/api?style=pixel\&theme=dark\&demo=true)" width="100%" alt="Pixel">       \<code>style=pixel\</code>     \</td>   \</tr> \</table>
 
-### 4. Compact
+### Customize Your Preview
 
-<img src="https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=compact&theme=dark" width="320" alt="Compact Dark">
+Change the `style` parameter to select a design:
 
-## 🌗 Themes
+```text
+/api?style=aurora&theme=dark&demo=true
+```
 
-Every design supports both Light and Dark themes.
+Available themes:
 
-| Design | Light | Dark |
-|---|---|---|
-| Glass | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=glass&theme=light) | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=glass&theme=dark) |
-| Player | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=player&theme=light) | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=player&theme=dark) |
-| Neon | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=neon&theme=light) | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=neon&theme=dark) |
-| Compact | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=compact&theme=light) | [Preview](https://spotify-now-playing-svg-phi.vercel.app/api?demo=true&style=compact&theme=dark) |
+- `dark`
+- `light`
 
-## 🚀 Live Demo
+Available sizes:
 
-Open the live player:
+- `normal`
+- `compact`
 
-- [Glass Premium](https://spotify-now-playing-svg-phi.vercel.app/api/live?style=glass&theme=dark)
-- [Spotify Player](https://spotify-now-playing-svg-phi.vercel.app/api/live?style=player&theme=dark)
-- [Neon Glass](https://spotify-now-playing-svg-phi.vercel.app/api/live?style=neon&theme=dark)
-- [Compact](https://spotify-now-playing-svg-phi.vercel.app/api/live?style=compact&theme=dark)
 
-The live page refreshes the SVG every 10 seconds to retrieve the latest Spotify playback information.
+## Usage
 
-## 📌 Usage
-
-Add the following snippet to your GitHub README:
+Add this snippet to your GitHub profile README:
 
 ```html
-<img
-  src="https://YOUR-VERCEL-APP.vercel.app/api?style=player&theme=dark"
-  width="460"
-  alt="Spotify Now Playing"
-/>
+<p align="center">
+  <a href="https://spotify-now-playing-svg-phi.vercel.app/api/live?style=player&theme=dark">
+    <img src="https://spotify-now-playing-svg-phi.vercel.app/api?style=player&theme=dark" alt="Spotify Now Playing">
+  </a>
+</p>
 ```
 
-For a live player page with automatic refresh:
+### Customize Your Card
+
+Use URL parameters to change the appearance:
+
+| Parameter | Options | Default |
+|---|---|---|
+| `style` | 12 available styles | `glass` |
+| `theme` | `light`, `dark` | `dark` |
+| `size` | `normal`, `compact` | `normal` |
+| `demo` | `true` | Disabled |
+
+Example:
 
 ```text
-https://YOUR-VERCEL-APP.vercel.app/api/live?style=player&theme=dark
+/api?style=aurora&theme=dark
 ```
 
-## ⚙️ Query Parameters
-
-| Parameter | Values | Default | Description |
-|---|---|---|---|
-| `style` | `glass`, `player`, `neon`, `compact` | `glass` | Card design |
-| `theme` | `light`, `dark` | `light` | Color theme |
-| `size` | `normal`, `compact` | `normal` | Card dimensions |
-| `demo` | `true` | `false` | Display sample data |
-
-You can combine parameters:
+Live player:
 
 ```text
-/api?style=player&theme=dark
-/api?style=glass&theme=light
-/api?style=neon&theme=dark
-/api?style=compact&theme=light
-/api?style=player&theme=dark&size=compact
+/api/live?style=player&theme=dark
 ```
 
-## 🛠️ Built With
+Demo:
 
-- TypeScript
-- Preact
-- SVG and HTML/CSS
-- Spotify Web API
-- Node.js
-- Vercel
+```text
+/api?style=player&theme=dark&demo=true
+```
 
-## 📋 Prerequisites
+## Installation
 
-Before getting started, you need:
+### Requirements
 
 - Node.js
-- A Spotify account
-- A Spotify Developer application
-- A Vercel account
+- npm
+- Spotify Developer account
+- Vercel account (for deployment)
 
-Spotify API access and playback endpoint requirements may change. Check the current [Spotify Developer documentation](https://developer.spotify.com/documentation/web-api) before setting up your application.
-
-## 🔑 Setup
-
-### 1. Fork the repository
-
-Fork this repository to your GitHub account.
-
-### 2. Clone your repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/spotify-now-playing-svg.git
+git clone https://github.com/selimstone/spotify-now-playing-svg.git
 cd spotify-now-playing-svg
 ```
 
-### 3. Install dependencies
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Create a Spotify application
+### 3. Configure Spotify API
 
-1. Open the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).
-2. Create a new application.
-3. Copy your Client ID and Client Secret.
-4. Configure the required Redirect URI and Spotify permissions.
+Create an application in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).
 
-You will need these environment variables:
+Obtain your Spotify API credentials and a refresh token with the `user-read-currently-playing` permission.
+
+Create a `.env.local` file in the project root:
 
 ```env
 SPOTIFY_CLIENT_ID=your_client_id
@@ -163,15 +149,9 @@ SPOTIFY_CLIENT_SECRET=your_client_secret
 SPOTIFY_REFRESH_TOKEN=your_refresh_token
 ```
 
-Use the exact variable names expected by the project's configuration.
+**Keep your credentials private. Never commit your `.env.local` file.**
 
-**Never commit your `.env.local` file or publish your credentials.**
-
-### 5. Configure environment variables
-
-Create a `.env.local` file in the project root and add your credentials.
-
-### 6. Start locally
+### 4. Start the development server
 
 ```bash
 npm start
@@ -180,54 +160,32 @@ npm start
 Open:
 
 ```text
-http://localhost:3000/api?demo=true&style=player&theme=dark
+http://localhost:3000/api?style=player&theme=dark
 ```
 
-Live page:
+## Deploy to Vercel
 
-```text
-http://localhost:3000/api/live?style=player&theme=dark
-```
-
-## ☁️ Deployment
-
-### Deploy with Vercel
-
-1. Push your forked repository to GitHub.
-2. Import the repository into [Vercel](https://vercel.com/).
-3. Add the required environment variables in Project Settings → Environment Variables.
+1. Fork this repository.
+2. Import your fork into [Vercel](https://vercel.com).
+3. Add the three Spotify environment variables in Project Settings.
 4. Deploy your project.
 
-Required variables:
+After deployment, use your own Vercel URL in your GitHub README.
 
-- `SPOTIFY_CLIENT_ID`
-- `SPOTIFY_CLIENT_SECRET`
-- `SPOTIFY_REFRESH_TOKEN`
+## Tech Stack
 
-After deployment, your API will be available at:
+- TypeScript
+- Preact
+- SVG
+- Spotify Web API
+- Node.js
+- Vercel
 
-```text
-https://YOUR-VERCEL-APP.vercel.app/api
-```
+## License
 
-### Production deployment with CLI
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
-```bash
-npm run deploy
-```
+Original copyright notice:
 
-## 🏗️ Architecture
+Copyright (c) 2021 Alexandre Marques
 
-The application retrieves Spotify playback information, processes the track data and renders a customizable SVG card.
-
-The live page periodically requests a fresh SVG to display updated playback information.
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
-The original project copyright notice is retained in the LICENSE file.
-
----
-
-<p align="center">Made with ❤️ and Spotify</p>
