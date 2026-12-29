@@ -15,6 +15,20 @@
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License" />
 </p>
 
+
+<p align="center">
+  <a href="https://github.com/sponsors/selimstone">
+    <img src="https://img.shields.io/badge/Sponsor-Selim%20on%20GitHub-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub" />
+  </a>
+</p>
+
+A customizable Spotify Now Playing integration for GitHub profiles and websites, featuring 13 visual styles, live track updates, album artwork, and a JSON API.
+
+## Support
+
+If you find this project useful, consider [sponsoring my open-source work on GitHub](https://github.com/sponsors/selimstone). Your support helps me maintain this project, fix bugs, and build new tools. Every contribution is appreciated. 💙
+
+
 ---
 
 ## Preview
