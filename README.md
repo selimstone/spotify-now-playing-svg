@@ -16,20 +16,16 @@
 </p>
 
 
+
+A customizable Spotify Now Playing integration for GitHub profiles and websites, featuring 13 visual styles, live track updates, album artwork, and a JSON API.
+
+
+
 <p align="center">
   <a href="https://github.com/sponsors/selimstone">
     <img src="https://img.shields.io/badge/Sponsor-Selim%20on%20GitHub-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub" />
   </a>
 </p>
-
-A customizable Spotify Now Playing integration for GitHub profiles and websites, featuring 13 visual styles, live track updates, album artwork, and a JSON API.
-
-## Support
-
-If you find this project useful, consider [sponsoring my open-source work on GitHub](https://github.com/sponsors/selimstone). Your support helps me maintain this project, fix bugs, and build new tools. Every contribution is appreciated. 💙
-
-
----
 
 ## Preview
 
@@ -424,11 +420,6 @@ After deployment, replace the example URL with your own Vercel deployment URL wh
 
 ---
 
-## Support the Project
-
-If you find Spotify Now Playing SVG useful, consider supporting its ongoing development. Your support helps maintain the project, fix bugs, and build new features.
-
-[**Sponsor me on GitHub**](https://github.com/sponsors/selimstone) 💙
 
 ## License
 
@@ -437,9 +428,3 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) for detai
 Original copyright notice:
 
 Copyright (c) 2021 Alexandre Marques
-
----
-
-## Support
-
-If you find this project useful, consider [supporting my open-source work on GitHub Sponsors](https://github.com/sponsors/selimstone). Your support helps me maintain existing projects, fix bugs, and develop new tools. 💙
