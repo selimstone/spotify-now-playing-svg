@@ -1,5 +1,6 @@
 
 import spotifyConfig from './spotifyConfig';
+import { isAllowedSpotifyImageUrl } from './spotifyImageSecurity';
 
 interface SpotifyAuthToken {
   access_token: string;
@@ -57,7 +58,8 @@ const getAccessToken = async (): Promise<string> => {
       Authorization: `Basic ${basic}`,
       'Content-Type': 'application/x-www-form-urlencoded'
     },
-    body: payload.toString()
+    body: payload.toString(),
+    signal: AbortSignal.timeout(10_000)
   });
 
   if (!response.ok) {
@@ -80,7 +82,8 @@ export const getNowPlaying =
     const response = await fetch(spotifyConfig.NOW_PLAYING_ENDPOINT, {
       headers: {
         Authorization: `Bearer ${accessToken}`
-      }
+      },
+      signal: AbortSignal.timeout(10_000)
     });
 
     if (response.status === 204) {
@@ -154,10 +157,13 @@ const arrayBufferToBase64 = (buffer: ArrayBuffer): string => {
 
 export const getImgBase64 = async (url: string): Promise<string | null> => {
   try {
-    const res = await fetch(url);
+    if (!isAllowedSpotifyImageUrl(url)) return null;
+
+    const res = await fetch(url, { signal: AbortSignal.timeout(10_000) });
     if (!res.ok) return null;
 
     const buff = await res.arrayBuffer();
+    if (buff.byteLength === 0 || buff.byteLength > 2 * 1024 * 1024) return null;
     return arrayBufferToBase64(buff);
   } catch {
     return null;
