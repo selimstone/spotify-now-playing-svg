@@ -408,6 +408,14 @@ After deployment, replace the example URL with your own Vercel deployment URL wh
 - Node.js
 - Vercel
 
+---
+
+## Support the Project
+
+If you find Spotify Now Playing SVG useful, consider supporting its ongoing development. Your support helps maintain the project, fix bugs, and build new features.
+
+[**Sponsor me on GitHub**](https://github.com/sponsors/selimstone) 💙
+
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
