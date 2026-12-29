@@ -1,5 +1,7 @@
 # Spotify Now Playing SVG
 
+> A TypeScript and Preact-powered service for customizable Spotify Now Playing SVG cards, live HTML player embeds, and a JSON API for websites and GitHub profiles.
+
 <p align="center">
   <strong>Beautiful Spotify Now Playing cards for your GitHub profile and website.</strong>
   <br />
@@ -413,3 +415,9 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) for detai
 Original copyright notice:
 
 Copyright (c) 2021 Alexandre Marques
+
+---
+
+## Support
+
+If you find this project useful, consider [supporting my open-source work on GitHub Sponsors](https://github.com/sponsors/selimstone). Your support helps me maintain existing projects, fix bugs, and develop new tools. 💙
