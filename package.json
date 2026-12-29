@@ -3,14 +3,14 @@
   "private": true,
   "version": "1.0.0",
   "description": "Spotify Now Playing Serverless API SVG Generator",
-"scripts": {
-  "start": "node --env-file=.env.local --import tsx dev-server.ts",
-  "deploy": "vercel --prod",
-  "typecheck": "tsc --noEmit",
-  "test": "node --import tsx --test tests/*.test.ts"
-},
+  "scripts": {
+    "start": "node --env-file=.env.local --import tsx dev-server.ts",
+    "deploy": "vercel --prod",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts"
+  },
   "engines": {
-    "node": ">=18"
+    "node": ">=20.6.0"
   },
   "license": "MIT",
   "devDependencies": {

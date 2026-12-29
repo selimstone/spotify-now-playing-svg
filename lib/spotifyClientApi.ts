@@ -1,4 +1,3 @@
-
 import spotifyConfig from './spotifyConfig';
 import { isAllowedSpotifyImageUrl } from './spotifyImageSecurity';
 
@@ -42,9 +41,7 @@ export interface SpotifyTrackInfo {
   durationMs: number;
 }
 
-const basic = btoa(
-  `${spotifyConfig.CLIENT_ID}:${spotifyConfig.CLIENT_SECRET}`
-);
+const basic = btoa(`${spotifyConfig.CLIENT_ID}:${spotifyConfig.CLIENT_SECRET}`);
 
 const getAccessToken = async (): Promise<string> => {
   const payload = new URLSearchParams({
@@ -155,6 +152,8 @@ const arrayBufferToBase64 = (buffer: ArrayBuffer): string => {
   return btoa(binary);
 };
 
+const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+
 export const getImgBase64 = async (url: string): Promise<string | null> => {
   try {
     if (!isAllowedSpotifyImageUrl(url)) return null;
@@ -162,9 +161,45 @@ export const getImgBase64 = async (url: string): Promise<string | null> => {
     const res = await fetch(url, { signal: AbortSignal.timeout(10_000) });
     if (!res.ok) return null;
 
-    const buff = await res.arrayBuffer();
-    if (buff.byteLength === 0 || buff.byteLength > 2 * 1024 * 1024) return null;
-    return arrayBufferToBase64(buff);
+    const contentLength = Number(res.headers.get('content-length'));
+    if (Number.isFinite(contentLength) && contentLength > MAX_IMAGE_BYTES) {
+      await res.body?.cancel();
+      return null;
+    }
+
+    if (!res.body) return null;
+
+    const reader = res.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let totalBytes = 0;
+
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        totalBytes += value.byteLength;
+        if (totalBytes > MAX_IMAGE_BYTES) {
+          await reader.cancel();
+          return null;
+        }
+
+        chunks.push(value);
+      }
+    } finally {
+      reader.releaseLock();
+    }
+
+    if (totalBytes === 0) return null;
+
+    const imageBytes = new Uint8Array(totalBytes);
+    let offset = 0;
+    for (const chunk of chunks) {
+      imageBytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+
+    return arrayBufferToBase64(imageBytes.buffer);
   } catch {
     return null;
   }
