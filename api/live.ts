@@ -12,7 +12,8 @@ type CardStyle =
   | 'cassette'
   | 'monochrome'
   | 'luxury'
-  | 'pixel';
+  | 'pixel'
+  | 'text';
 export default async function handler(
   request: IncomingMessage,
   response: ServerResponse
@@ -26,7 +27,7 @@ export default async function handler(
   const validStyles = [
   'player', 'neon', 'compact', 'wave',
   'minimal', 'aurora', 'artwork', 'cassette',
-  'monochrome', 'luxury', 'pixel'
+  'monochrome', 'luxury', 'pixel', 'text'
 ];
 
 const style = validStyles.includes(requestedStyle ?? '')

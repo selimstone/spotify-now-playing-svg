@@ -1,5 +1,5 @@
-
 import spotifyConfig from './spotifyConfig';
+import { isAllowedSpotifyImageUrl } from './spotifyImageSecurity';
 
 interface SpotifyAuthToken {
   access_token: string;
@@ -57,7 +57,8 @@ const getAccessToken = async (): Promise<string> => {
       Authorization: `Basic ${basic}`,
       'Content-Type': 'application/x-www-form-urlencoded'
     },
-    body: payload.toString()
+    body: payload.toString(),
+    signal: AbortSignal.timeout(10_000)
   });
 
   if (!response.ok) {
@@ -80,7 +81,8 @@ export const getNowPlaying =
     const response = await fetch(spotifyConfig.NOW_PLAYING_ENDPOINT, {
       headers: {
         Authorization: `Bearer ${accessToken}`
-      }
+      },
+      signal: AbortSignal.timeout(10_000)
     });
 
     if (response.status === 204) {
@@ -152,13 +154,54 @@ const arrayBufferToBase64 = (buffer: ArrayBuffer): string => {
   return btoa(binary);
 };
 
+const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+
 export const getImgBase64 = async (url: string): Promise<string | null> => {
   try {
-    const res = await fetch(url);
+    if (!isAllowedSpotifyImageUrl(url)) return null;
+
+    const res = await fetch(url, { signal: AbortSignal.timeout(10_000) });
     if (!res.ok) return null;
 
-    const buff = await res.arrayBuffer();
-    return arrayBufferToBase64(buff);
+    const contentLength = Number(res.headers.get('content-length'));
+    if (Number.isFinite(contentLength) && contentLength > MAX_IMAGE_BYTES) {
+      await res.body?.cancel();
+      return null;
+    }
+
+    if (!res.body) return null;
+
+    const reader = res.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let totalBytes = 0;
+
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        totalBytes += value.byteLength;
+        if (totalBytes > MAX_IMAGE_BYTES) {
+          await reader.cancel();
+          return null;
+        }
+
+        chunks.push(value);
+      }
+    } finally {
+      reader.releaseLock();
+    }
+
+    if (totalBytes === 0) return null;
+
+    const imageBytes = new Uint8Array(totalBytes);
+    let offset = 0;
+    for (const chunk of chunks) {
+      imageBytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+
+    return arrayBufferToBase64(imageBytes.buffer);
   } catch {
     return null;
   }
