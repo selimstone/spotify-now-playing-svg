@@ -41,7 +41,9 @@ export interface SpotifyTrackInfo {
   durationMs: number;
 }
 
-const basic = btoa(`${spotifyConfig.CLIENT_ID}:${spotifyConfig.CLIENT_SECRET}`);
+const basic = btoa(
+  `${spotifyConfig.CLIENT_ID}:${spotifyConfig.CLIENT_SECRET}`
+);
 
 const getAccessToken = async (): Promise<string> => {
   const payload = new URLSearchParams({

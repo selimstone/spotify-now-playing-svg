@@ -26,10 +26,7 @@ describe('isAllowedSpotifyImageUrl', () => {
   });
 
   it('rejects non-HTTPS URLs', () => {
-    assert.equal(
-      isAllowedSpotifyImageUrl('http://i.scdn.co/image/test'),
-      false
-    );
+    assert.equal(isAllowedSpotifyImageUrl('http://i.scdn.co/image/test'), false);
   });
 
   it('cancels image downloads as soon as the byte limit is exceeded', async () => {
