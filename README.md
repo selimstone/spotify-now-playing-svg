@@ -39,6 +39,16 @@ A customizable Spotify Now Playing integration for GitHub profiles and websites,
   <a href="https://spotify-now-playing-svg-phi.vercel.app/api/live?style=player&theme=dark">View Live Player</a>
 </p>
 
+## Architecture
+
+<p align="center">
+  <img src="docs/architecture.svg" alt="Spotify Now Playing SVG architecture diagram" width="100%" />
+</p>
+
+[View the architecture diagram](docs/architecture.svg).
+
+The diagram summarizes the Vercel API routes, Spotify token and playback requests, track processing, and Preact-based SVG/JSON responses.
+
 ## Features
 
 - 13 unique styles
